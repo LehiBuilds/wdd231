@@ -109,6 +109,10 @@ main {
     margin-bottom: 1.5rem;
 }
 
+.visit-message {
+    min-height: 1.7em;
+}
+
 .discover-header h1 {
     margin-bottom: 0.35rem;
 }

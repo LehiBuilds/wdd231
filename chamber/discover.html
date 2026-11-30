@@ -28,10 +28,6 @@
 
     <title>Discover Mangaldan | Mangaldan Chamber of Commerce</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
     <link rel="stylesheet" href="../styles/normalize.css">
     <link rel="stylesheet" href="styles/small.css">
     <link rel="stylesheet" href="styles/medium.css">
@@ -80,7 +76,72 @@
             <p class="visit-message" id="visit-message" aria-live="polite"></p>
         </header>
 
-        <section class="discover-grid" aria-label="Places to discover in Mangaldan"></section>
+        <section class="discover-grid" aria-label="Places to discover in Mangaldan">
+            <article class="discover-card discover-card--plaza">
+                <img src="./images/discover/mangaldan-town-plaza.webp" alt="Mangaldan Town Plaza" width="300" height="200" loading="eager" fetchpriority="high">
+                <div class="discover-card-content">
+                    <h2>Mangaldan Town Plaza</h2>
+                    <p>A central open space and familiar community landmark in Poblacion.</p>
+                    <button class="discover-learn-more" type="button" data-place-id="town-plaza" aria-haspopup="dialog" aria-controls="discover-dialog">Learn more</button>
+                </div>
+            </article>
+            <article class="discover-card discover-card--church">
+                <img src="./images/discover/mangaldan-st-thomas-aquinas-church.webp" alt="St. Thomas Aquinas Parish Church in Mangaldan" width="300" height="200" loading="lazy" decoding="async">
+                <div class="discover-card-content">
+                    <h2>St. Thomas Aquinas Parish Church</h2>
+                    <p>A parish church and place of worship in the town center.</p>
+                    <button class="discover-learn-more" type="button" data-place-id="parish-church" aria-haspopup="dialog" aria-controls="discover-dialog">Learn more</button>
+                </div>
+            </article>
+            <article class="discover-card discover-card--market">
+                <img src="./images/discover/mangaldan-public-market.webp" alt="Mangaldan Public Market" width="300" height="200" loading="lazy" decoding="async">
+                <div class="discover-card-content">
+                    <h2>Mangaldan Public Market</h2>
+                    <p>A neighborhood shopping hub for everyday goods and local products.</p>
+                    <button class="discover-learn-more" type="button" data-place-id="public-market" aria-haspopup="dialog" aria-controls="discover-dialog">Learn more</button>
+                </div>
+            </article>
+            <article class="discover-card discover-card--hall">
+                <img src="./images/discover/mangaldan-municipal-hall.webp" alt="Mangaldan Municipal Hall" width="300" height="200" loading="lazy" decoding="async">
+                <div class="discover-card-content">
+                    <h2>Mangaldan Municipal Hall</h2>
+                    <p>A civic landmark and center of the municipality's local government.</p>
+                    <button class="discover-learn-more" type="button" data-place-id="municipal-hall" aria-haspopup="dialog" aria-controls="discover-dialog">Learn more</button>
+                </div>
+            </article>
+            <article class="discover-card discover-card--poblacion">
+                <img src="./images/discover/mangaldan-town-center.webp" alt="Town center in Mangaldan" width="300" height="200" loading="lazy" decoding="async">
+                <div class="discover-card-content">
+                    <h2>Poblacion Town Center</h2>
+                    <p>Mangaldan's central area, with local businesses and community services.</p>
+                    <button class="discover-learn-more" type="button" data-place-id="poblacion" aria-haspopup="dialog" aria-controls="discover-dialog">Learn more</button>
+                </div>
+            </article>
+            <article class="discover-card discover-card--fields">
+                <img src="./images/discover/mangaldan-rice-field.webp" alt="Rice field in the Mangaldan countryside" width="300" height="200" loading="lazy" decoding="async">
+                <div class="discover-card-content">
+                    <h2>Mangaldan Rice Fields</h2>
+                    <p>A view of the agricultural landscape around Mangaldan.</p>
+                    <button class="discover-learn-more" type="button" data-place-id="rice-fields" aria-haspopup="dialog" aria-controls="discover-dialog">Learn more</button>
+                </div>
+            </article>
+            <article class="discover-card discover-card--roads">
+                <img src="./images/discover/mangaldan-countryside-road.webp" alt="A road through the Mangaldan countryside" width="300" height="200" loading="lazy" decoding="async">
+                <div class="discover-card-content">
+                    <h2>Countryside Roads</h2>
+                    <p>Rural routes linking the town with surrounding communities and scenery.</p>
+                    <button class="discover-learn-more" type="button" data-place-id="countryside-roads" aria-haspopup="dialog" aria-controls="discover-dialog">Learn more</button>
+                </div>
+            </article>
+            <article class="discover-card discover-card--community">
+                <img src="./images/discover/mangaldan-community-gathering.webp" alt="A community gathering in Mangaldan" width="300" height="200" loading="lazy" decoding="async">
+                <div class="discover-card-content">
+                    <h2>Community Gathering Places</h2>
+                    <p>Shared spaces for local meetings, activities, and community events.</p>
+                    <button class="discover-learn-more" type="button" data-place-id="community-spaces" aria-haspopup="dialog" aria-controls="discover-dialog">Learn more</button>
+                </div>
+            </article>
+        </section>
         <dialog class="discover-dialog" id="discover-dialog" aria-labelledby="discover-dialog-title">
             <div class="discover-dialog-header">
                 <h2 id="discover-dialog-title"></h2>

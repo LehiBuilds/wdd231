@@ -101,42 +101,6 @@ if (
     throw new Error("Discover page is missing required card or dialog elements.");
 }
 
-function createDiscoverCard(place) {
-    const card = document.createElement("article");
-    card.className = `discover-card discover-card--${place.area}`;
-
-    const image = document.createElement("img");
-    image.src = place.image;
-    image.alt = place.imageAlt;
-    image.width = 300;
-    image.height = 200;
-    image.loading = "lazy";
-    image.decoding = "async";
-
-    const content = document.createElement("div");
-    content.className = "discover-card-content";
-
-    const heading = document.createElement("h2");
-    heading.textContent = place.name;
-
-    const summary = document.createElement("p");
-    summary.textContent = place.summary;
-
-    const learnMore = document.createElement("button");
-    learnMore.className = "discover-learn-more";
-    learnMore.type = "button";
-    learnMore.dataset.placeId = place.id;
-    learnMore.setAttribute("aria-haspopup", "dialog");
-    learnMore.setAttribute("aria-controls", "discover-dialog");
-    learnMore.textContent = "Learn more";
-
-    content.append(heading, summary, learnMore);
-    card.append(image, content);
-    return card;
-}
-
-discoverGrid.replaceChildren(...discoverAreas.map(createDiscoverCard));
-
 discoverGrid.addEventListener("click", (event) => {
     const target = event.target;
     const button = target instanceof Element ? target.closest("[data-place-id]") : null;
