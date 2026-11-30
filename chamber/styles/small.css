@@ -105,6 +105,161 @@ main {
     padding-block: 1.5rem;
 }
 
+.discover-header {
+    margin-bottom: 1.5rem;
+}
+
+.discover-header h1 {
+    margin-bottom: 0.35rem;
+}
+
+.discover-header p,
+.discover-card p {
+    color: var(--muted);
+}
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "plaza"
+        "church"
+        "market"
+        "hall"
+        "poblacion"
+        "fields"
+        "roads"
+        "community";
+    gap: 1rem;
+}
+
+.discover-card--plaza {
+    grid-area: plaza;
+}
+
+.discover-card--church {
+    grid-area: church;
+}
+
+.discover-card--market {
+    grid-area: market;
+}
+
+.discover-card--hall {
+    grid-area: hall;
+}
+
+.discover-card--poblacion {
+    grid-area: poblacion;
+}
+
+.discover-card--fields {
+    grid-area: fields;
+}
+
+.discover-card--roads {
+    grid-area: roads;
+}
+
+.discover-card--community {
+    grid-area: community;
+}
+
+.discover-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+
+.discover-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.discover-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+.discover-card h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.15rem;
+}
+
+.discover-card p {
+    margin: 0 0 1rem;
+}
+
+.discover-learn-more {
+    min-height: 2.75rem;
+    margin-top: auto;
+    padding: 0.55rem 1rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.discover-dialog {
+    width: min(90vw, 42rem);
+    max-height: 85vh;
+    margin: auto;
+    padding: 1.25rem;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 30%);
+}
+
+.discover-dialog::backdrop {
+    background: rgb(0 0 0 / 60%);
+}
+
+.discover-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.discover-dialog-header h2 {
+    line-height: 1.25;
+}
+
+.discover-dialog > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+}
+
+.discover-dialog > p {
+    margin-bottom: 0.75rem;
+}
+
+.discover-dialog-address {
+    color: var(--muted);
+}
+
 ul {
     list-style: none;
 }

@@ -102,6 +102,39 @@
     }
 }
 
+@media (min-width: 1025px) {
+    .discover-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-areas:
+            "plaza church market hall"
+            "poblacion fields roads community";
+    }
+}
+
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+    .discover-card {
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .discover-card img {
+        transition: transform 180ms ease;
+    }
+
+    .discover-card:hover {
+        transform: translateY(-0.3rem);
+        border-color: var(--accent);
+        box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 16%);
+    }
+
+    .discover-card:hover img {
+        transform: scale(1.04);
+    }
+
+    .discover-learn-more:hover {
+        background: var(--accent-dark);
+    }
+}
+
 
 /* =========================================
    HOME PAGE — TABLET AND DESKTOP (768px+)
