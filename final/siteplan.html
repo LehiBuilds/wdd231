@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Habit - Site Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="siteplan.css">
+</head>
+
+<body>
+    <header class="siteplan-header">
+        <div class="siteplan-shell">
+            <p class="eyebrow">Project overview</p>
+            <h1>My Habit</h1>
+            <p class="subtitle">Personal habit tracking site plan</p>
+        </div>
+    </header>
+
+    <main class="siteplan-shell siteplan-main">
+        <nav class="toc" aria-label="Site plan sections">
+            <a href="#site-name">Site Name</a>
+            <a href="#site-purpose">Site Purpose</a>
+            <a href="#scenarios">Scenarios</a>
+            <a href="#color-schema">Color Schema</a>
+            <a href="#typography">Typography</a>
+            <a href="#project-structure">Project Structure</a>
+            <a href="#wireframes">Wireframes</a>
+        </nav>
+
+        <article class="siteplan-content">
+            <section id="site-name">
+                <h2>Site Name</h2>
+                <p class="lead"><strong>My Habit</strong></p>
+                <p>The name communicates the site's personal, practical purpose: helping an individual build and review routines in a clear, focused way.</p>
+            </section>
+
+            <section id="site-purpose">
+                <h2>Site Purpose</h2>
+                <p>My Habit is a browser-based personal habit tracker that gives daily routines a simple structure. It supports two habit types:</p>
+                <ul>
+                    <li><strong>Check habits</strong> for a clear done or not-done action.</li>
+                    <li><strong>Measurable habits</strong> for recording a number, such as minutes exercised, pages read, or Pomodoros completed.</li>
+                </ul>
+                <p>Users can organize habits into <strong>Physical</strong>, <strong>Spiritual</strong>, <strong>Intellectual</strong>, <strong>Emotional</strong>, and <strong>Social</strong> areas. Habits may repeat daily, on selected days of the week, or on a chosen day each month. The app also records optional times and durations, displays a daily and weekly overview, and calculates progress over the last 30 days. Data is stored in the browser with local storage.</p>
+            </section>
+
+            <section id="scenarios">
+                <h2>Scenarios</h2>
+
+                <article class="scenario">
+                    <h3>What kind of habits can I set every day?</h3>
+                    <ul>
+                        <li>Create check habits for actions that have a single completion state.</li>
+                        <li>Create measurable habits for targets with values, units, and at-least or at-most goals.</li>
+                        <li>Examples include reading, exercise, meditation, journaling, English practice, deep work, and relationship habits.</li>
+                    </ul>
+                </article>
+
+                <article class="scenario">
+                    <h3>What categorization can I use to group my habits?</h3>
+                    <ul>
+                        <li>Group habits by <strong>Physical</strong>, <strong>Spiritual</strong>, <strong>Intellectual</strong>, <strong>Emotional</strong>, or <strong>Social</strong> areas.</li>
+                        <li>Each area can be displayed with an identifying color and a pill label.</li>
+                    </ul>
+                </article>
+
+                <article class="scenario">
+                    <h3>How do I log my daily habits as I accomplish them?</h3>
+                    <ul>
+                        <li>Open My Habit on the <strong>Habits</strong> page and choose the Day view.</li>
+                        <li>Tap a check habit to mark it complete or incomplete.</li>
+                        <li>Open a measurable habit, enter a value, use quick increase or decrease controls, optionally set it to the target, and save the log.</li>
+                    </ul>
+                </article>
+
+                <article class="scenario">
+                    <h3>What is my progress for today?</h3>
+                    <ul>
+                        <li>The Home page summarizes today's scheduled habits and completed progress.</li>
+                        <li>The Habits Day view shows completion for the selected date and distinguishes complete, in-progress, and missed habits.</li>
+                    </ul>
+                </article>
+
+                <article class="scenario">
+                    <h3>What is my progress for the week?</h3>
+                    <ul>
+                        <li>The Habits page provides a weekly overview with navigation between weeks.</li>
+                        <li>Users can switch to the Week view to review scheduled habits and progress across all seven days.</li>
+                    </ul>
+                </article>
+
+                <article class="scenario">
+                    <h3>In the last 30 days, how did I do?</h3>
+                    <ul>
+                        <li>The Review page calculates progress only from scheduled days.</li>
+                        <li>It shows overall completion plus a separate progress bar and completion count for every habit.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section id="color-schema">
+                <h2>Color Schema</h2>
+                <p>My Habit uses a consistent, light, neutral palette with muted green as the primary action color.</p>
+                <div class="color-grid">
+                    <div class="color-card">
+                        <span class="swatch swatch-background"></span>
+                        <strong>Page background</strong>
+                        <code>#F7F8F5</code>
+                    </div>
+                    <div class="color-card">
+                        <span class="swatch swatch-surface"></span>
+                        <strong>Cards and surfaces</strong>
+                        <code>#FFFFFF</code>
+                    </div>
+                    <div class="color-card">
+                        <span class="swatch swatch-text"></span>
+                        <strong>Primary text</strong>
+                        <code>#1F2933</code>
+                    </div>
+                    <div class="color-card">
+                        <span class="swatch swatch-muted"></span>
+                        <strong>Secondary text</strong>
+                        <code>#52616B</code>
+                    </div>
+                    <div class="color-card">
+                        <span class="swatch swatch-primary"></span>
+                        <strong>Primary action</strong>
+                        <code>#246B52</code>
+                    </div>
+                    <div class="color-card">
+                        <span class="swatch swatch-warning"></span>
+                        <strong>Warning</strong>
+                        <code>#B45309</code>
+                    </div>
+                    <div class="color-card">
+                        <span class="swatch swatch-error"></span>
+                        <strong>Error and danger</strong>
+                        <code>#B42318</code>
+                    </div>
+                </div>
+
+                <h3>Habit areas</h3>
+                <div class="area-grid">
+                    <span class="area-chip area-physical">Physical <code>#0072B2</code></span>
+                    <span class="area-chip area-spiritual">Spiritual <code>#A64D7A</code></span>
+                    <span class="area-chip area-intellectual">Intellectual <code>#A86F00</code></span>
+                    <span class="area-chip area-emotional">Emotional <code>#C34F00</code></span>
+                    <span class="area-chip area-social">Social <code>#00805E</code></span>
+                </div>
+
+                <p class="design-note">Additional shared colors include <code>#E7ECE8</code> and <code>#F1F5F2</code> for secondary surfaces and <code>#D7E0DA</code> for borders. The interface uses subtle shadows, 12-pixel and 16-pixel corner radii, and rounded progress and status elements.</p>
+            </section>
+
+            <section id="typography">
+                <h2>Typography</h2>
+                <dl class="type-list">
+                    <div>
+                        <dt>Primary font</dt>
+                        <dd>Google Sans, with Google Sans Flex as a preferred fallback</dd>
+                    </div>
+                    <div>
+                        <dt>System fallbacks</dt>
+                        <dd><code>system-ui</code>, <code>-apple-system</code>, <code>Segoe UI</code>, and <code>Roboto</code></dd>
+                    </div>
+                    <div>
+                        <dt>Icon font</dt>
+                        <dd>Material Symbols Outlined</dd>
+                    </div>
+                    <div>
+                        <dt>Body size</dt>
+                        <dd>16 px</dd>
+                    </div>
+                    <div>
+                        <dt>Small text</dt>
+                        <dd>12-14 px</dd>
+                    </div>
+                    <div>
+                        <dt>Headings and page titles</dt>
+                        <dd>24-32 px on responsive layouts</dd>
+                    </div>
+                    <div>
+                        <dt>Font weights</dt>
+                        <dd>400 regular, 500 medium, and 600 semibold</dd>
+                    </div>
+                </dl>
+                <p>The typography uses short page labels, compact controls, readable body text, and a clear hierarchy between titles, summaries, habit names, and supporting details.</p>
+            </section>
+
+            <section id="project-structure">
+                <h2>Project Structure</h2>
+                <ul class="file-list">
+                    <li><code>home.html</code><span>Greeting, inspiration, weather, and today's habit summary</span></li>
+                    <li><code>habits.html</code><span>Add, edit, log, and review habits by day or week</span></li>
+                    <li><code>review.html</code><span>Rolling 30-day habit progress analysis</span></li>
+                    <li><code>styles/</code><span>Shared design variables and page-specific responsive styles</span></li>
+                    <li><code>scripts/</code><span>Habit data, browser storage, rendering, page behavior, inspiration, and weather providers</span></li>
+                </ul>
+            </section>
+
+            <section id="wireframes">
+                <h2>Wireframes</h2>
+                <p>These low-fidelity wireframes show the <strong>Habits</strong> page in its Day view for desktop and mobile layouts.</p>
+
+                <div class="wireframe-gallery">
+                    <figure class="wireframe-figure wireframe-figure--desktop">
+                        <figcaption>Desktop Wireframe</figcaption>
+                        <img src="images/habits-view-desktop-wireframe.png" alt="Low-fidelity desktop wireframe of the My Habit Day view">
+                    </figure>
+
+                    <figure class="wireframe-figure wireframe-figure--mobile">
+                        <figcaption>Mobile Wireframe</figcaption>
+                        <img src="images/habits-view-mobile-wireframe.png" alt="Low-fidelity mobile wireframe of the My Habit Day view">
+                    </figure>
+                </div>
+            </section>
+        </article>
+    </main>
+</body>
+
+</html>
