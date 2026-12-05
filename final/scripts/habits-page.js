@@ -133,7 +133,6 @@ function openMeasurement(habitId, dateKey) {
     const log = getLog(logs, habitId, dateKey);
     activeMeasurement = { habitId, dateKey };
     popoverTitle.textContent = habit.name;
-    measurementDate.dateTime = dateKey;
     measurementDate.textContent = new Intl.DateTimeFormat(undefined, {
         weekday: 'long',
         month: 'long',

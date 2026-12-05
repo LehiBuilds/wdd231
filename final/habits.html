@@ -61,7 +61,7 @@
                 <h1 id="habitsHeading">This Week</h1>
             </div>
             <div class="habits-toolbar">
-                <div class="week-navigation" aria-label="Choose week">
+                <div class="week-navigation" role="group" aria-label="Choose week">
                     <button class="icon-button" id="habitsPrevWeek" type="button" aria-label="Previous week"><span class="icon">chevron_left</span></button>
                     <strong id="habitsWeekLabel" aria-live="polite"></strong>
                     <button class="icon-button" id="habitsNextWeek" type="button" aria-label="Next week"><span class="icon">chevron_right</span></button>
@@ -94,7 +94,7 @@
                     <div class="measurement-popover__heading">
                         <p class="eyebrow">Log measurement</p>
                         <h2 id="measurementTitle">Habit name</h2>
-                        <time id="measurementDate"></time>
+                        <span id="measurementDate"></span>
                     </div>
                     <button class="icon-button" id="measurementCancel" type="button" aria-label="Close"><span class="icon">close</span></button>
                 </header>
