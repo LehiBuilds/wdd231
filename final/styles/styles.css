@@ -1,4 +1,6 @@
 :root {
+    color-scheme: light;
+
     /* Typography */
     --font-sans: "Google Sans", "Google Sans Flex", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --fs-micro: 12px;
@@ -43,6 +45,7 @@
     --error: #B42318;
     --danger: #B42318;
     --primary: #246B52;
+    --primary-hover: #1D5943;
     --on-primary: #FFFFFF;
     --accent: #246B52;
     --warning: #994409;
@@ -56,13 +59,6 @@
     --r-full: 999px;
 }
 
-/* My Plan uses a consistent light theme regardless of the device preference. */
-:root {
-    color-scheme: light;
-}
-
-
-
 *,
 *::before,
 *::after {
@@ -72,11 +68,11 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: linear-gradient(145deg, #F7F8F5 0%, #EEF3F0 58%, #F5F3EA 100%);
-    background-attachment: fixed;
+    background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
     font-size: var(--fs-md);
+    font-weight: var(--fw-regular);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     overscroll-behavior: none;
@@ -128,21 +124,15 @@ button {
     font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
-    }
-}
-
 .container,
 .topbar__inner {
     width: 100%;
     max-width: var(--content-max-width);
-    margin: 0 auto;
+    margin-inline: auto;
 }
 
 .container {
-    padding: 0 var(--content-gutter);
+    padding-inline: var(--content-gutter);
 }
 
 /* top bar */
@@ -177,6 +167,9 @@ button {
     display: flex;
     align-items: center;
     gap: 4px;
+    order: 0;
+    width: auto;
+    overflow: visible;
 }
 
 .hp-area {
@@ -218,8 +211,10 @@ button {
 .topbar__nav-link {
     min-height: 36px;
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     padding: 0 14px;
     border-radius: var(--r-full);
     color: var(--text-muted);
@@ -260,8 +255,13 @@ button {
 
 /* page */
 .page {
-    padding-top: 24px;
-    padding-bottom: 48px;
+    display: grid;
+    align-content: start;
+    gap: var(--section-gap);
+    width: 100%;
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding: var(--page-top) 0 var(--page-bottom);
 }
 
 .container--wide {
@@ -273,8 +273,8 @@ button {
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 18px;
+    gap: var(--space-4);
+    margin: 0 0 var(--page-head-gap);
 }
 
 .hp-summary {
@@ -349,7 +349,8 @@ button {
     border-radius: var(--r-full);
     border: 1px solid var(--line);
     font-size: var(--fs-sm);
-    font-weight: var(--fw-semibold);
+    font-family: var(--font-sans);
+    font-weight: var(--fw-medium);
 }
 
 .button--secondary {
@@ -363,10 +364,11 @@ button {
 }
 
 .page-head h1 {
-    font-size: var(--fs-xl);
+    color: var(--text);
+    font-size: var(--fs-page);
     font-weight: var(--fw-semibold);
-    letter-spacing: -0.02em;
     line-height: 1.2;
+    letter-spacing: -.025em;
 }
 
 .page-head__title {
@@ -377,13 +379,17 @@ button {
 .eyebrow {
     margin: 0;
     color: var(--text-muted);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-medium);
+    line-height: 1.35;
+    letter-spacing: .045em;
+    text-transform: uppercase;
 }
 
 
 /* footer */
 .footer {
-    padding: 24px 0 40px;
+    padding: var(--space-5) 0 var(--space-7);
     color: var(--text-muted);
     font-size: var(--fs-xs);
     text-align: center;
@@ -395,19 +401,8 @@ button {
 
 /* ---------- 0. Shell: responsive top navigation ---------- */
 
-.topbar__nav {
-    order: 0;
-    width: auto;
-    overflow: visible;
-}
-
 .topbar__menu-toggle {
     display: none;
-}
-
-.topbar__nav-link {
-    flex: 0 0 auto;
-    gap: 6px;
 }
 
 .topbar__nav-link .icon {
@@ -480,17 +475,17 @@ button {
 
 /* ---------- 1. General helpers ---------- */
 
-/* Make the HTML "hidden" attribute always win over display rules. */
-[hidden] {
-    display: none !important;
+/* Keep hidden controls hidden even when component rules set display. */
+html body [hidden] {
+    display: none;
 }
 
 .button--danger {
     margin-right: auto;
     /* pushes Cancel / Save to the right */
     background: transparent;
-    border-color: var(--error);
-    color: var(--error);
+    border-color: var(--danger);
+    color: var(--danger);
 }
 
 .button:disabled {
@@ -512,19 +507,15 @@ button {
 }
 
 
-/* ---------- Shared palette refinement: My Plan ---------- */
+/* ---------- Shared palette refinement: My Habit ---------- */
 :where(.button, .icon-button, .topbar__nav-link) {
     transition: background-color .16s ease, border-color .16s ease,
         color .16s ease, box-shadow .16s ease, transform .16s ease;
 }
 
 .button--primary:hover {
-    background: #1D5943;
-    border-color: #1D5943;
-}
-
-.button--danger {
-    color: var(--danger);
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
 }
 
 :where(input, select, textarea):focus-visible {
@@ -535,113 +526,32 @@ button {
 
 ::selection {
     color: var(--text);
-    background: color-mix(in srgb, var(--accent) 18%, white);
+    background: color-mix(in srgb, var(--accent) 18%, var(--surface));
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-    :where(.button, .icon-button, .topbar__nav-link) {
-        transition: none;
-    }
-
+    .button,
+    .icon-button,
+    .topbar__nav-link,
     .hp-summary__bar span {
         transition: none;
     }
 }
 
 /* =============================================================================
-   MY PLAN — SHARED DESIGN SYSTEM
-   These final shared rules intentionally supersede older page-specific values.
+   MY HABIT — SHARED DESIGN SYSTEM
+   Shared shell, spacing and typography rules are defined once above.
    Keep page-specific component behavior above; keep responsive changes in large.css.
    ============================================================================= */
-
-:root {
-    color-scheme: light;
-}
 
 html {
     background: var(--bg);
 }
 
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-size: var(--fs-md);
-    font-weight: var(--fw-regular);
-}
-
-.container,
-.topbar__inner {
-    width: 100%;
-    max-width: var(--content-max-width);
-    margin-inline: auto;
-}
-
-.container {
-    padding-inline: var(--content-gutter);
-}
-
-.page {
-    width: 100%;
-    max-width: var(--content-max-width);
-    margin-inline: auto;
-    padding: var(--page-top) 0 var(--page-bottom);
-    display: grid;
-    align-content: start;
-    gap: var(--section-gap);
-}
-
-.page-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    margin: 0 0 var(--page-head-gap);
-}
-
-.page-head h1 {
-    color: var(--text);
-    font-size: var(--fs-page);
-    font-weight: var(--fw-semibold);
-    line-height: 1.2;
-    letter-spacing: -.025em;
-}
-
-.eyebrow {
-    color: var(--text-muted);
-    font-size: var(--fs-micro);
-    font-weight: var(--fw-medium);
-    line-height: 1.35;
-    letter-spacing: .045em;
-    text-transform: uppercase;
-}
-
 .card-hint {
     color: var(--text-muted);
     font-size: var(--fs-sm);
-}
-
-.button,
-.icon-button {
-    font-family: var(--font-sans);
-}
-
-.button {
-    font-weight: var(--fw-medium);
-}
-
-.icon-button .icon {
-    font-size: var(--icon-md);
-}
-
-.icon {
-    font-size: var(--icon-md);
-}
-
-.footer {
-    padding: var(--space-5) 0 var(--space-7);
-    color: var(--text-muted);
-    font-size: var(--fs-xs);
 }
 
 .contact-card {

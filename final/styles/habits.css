@@ -462,28 +462,25 @@
     background: var(--surface);
 }
 
-.habit-grid__corner,
-.habit-grid__name {
+.habit-grid .habit-grid__corner,
+.habit-grid .habit-grid__name {
     position: sticky;
     left: 0;
     z-index: 2;
     width: 230px;
     min-width: 230px;
     background: var(--surface);
-    text-align: left !important;
+    text-align: left;
 }
 
-.habit-grid__corner {
-    z-index: 4 !important;
-    background: var(--surface) !important;
+.habit-grid thead th.habit-grid__corner {
+    z-index: 4;
+    background: var(--surface);
     color: var(--text-muted);
     font-size: var(--fs-xs);
     font-weight: var(--fw-semibold);
     letter-spacing: .04em;
     text-transform: uppercase;
-}
-
-.habit-grid thead th.habit-grid__corner {
     padding-left: 57px;
 }
 
@@ -999,12 +996,12 @@
 .page--habits .hp-area {
     --habit-status-done: var(--habit-area-color);
     --habit-status-ready: var(--habit-area-color);
-    --habit-status-ready-soft: color-mix(in srgb, var(--habit-area-color) 8%, white);
+    --habit-status-ready-soft: color-mix(in srgb, var(--habit-area-color) 8%, var(--surface));
     --habit-status-ready-border: var(--habit-area-color);
     --habit-status-below: var(--habit-area-color);
-    --habit-status-below-soft: color-mix(in srgb, var(--habit-area-color) 18%, white);
+    --habit-status-below-soft: color-mix(in srgb, var(--habit-area-color) 18%, var(--surface));
     --habit-status-missed: var(--habit-area-color);
-    --habit-status-missed-soft: color-mix(in srgb, var(--habit-area-color) 4%, white);
+    --habit-status-missed-soft: color-mix(in srgb, var(--habit-area-color) 4%, var(--surface));
 }
 
 .page--habits .habit-grid__cell--empty .habit-grid__log,
@@ -1017,7 +1014,7 @@
 .page--habits .habit-grid__cell--empty .habit-grid__log:not(:disabled):hover,
 .page--habits .hp-log--empty:not(:disabled):hover {
     border-color: var(--habit-status-ready);
-    background: color-mix(in srgb, var(--habit-area-color) 16%, white);
+    background: color-mix(in srgb, var(--habit-area-color) 16%, var(--surface));
 }
 
 .page--habits .habit-grid__cell--done .habit-grid__log {
@@ -1126,5 +1123,18 @@
 
     .habits-toolbar>.button {
         width: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hp-log,
+    .habit-grid__log,
+    .measurement-step-button {
+        transition: none;
+    }
+
+    .habit-grid__log:not(:disabled):hover,
+    .measurement-step-button:active {
+        transform: none;
     }
 }

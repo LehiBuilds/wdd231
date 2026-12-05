@@ -1,4 +1,4 @@
-/* My Plan — wide-screen layout (768px and above) */
+/* My Habit — wide-screen layout (768px and above) */
 @media (min-width: 768px) {
     :root {
         --content-gutter: 24px;
@@ -105,7 +105,5 @@
     }
 
     .page-head > .button { width: auto; }
-
-    body { padding-bottom: 0 !important; }
 
 }
