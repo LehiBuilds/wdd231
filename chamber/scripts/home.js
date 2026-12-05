@@ -34,7 +34,7 @@ const sampleEvents = [
     }
 ];
 
-const apiKey = "03ba9c06c193f747c0cf0feef421eba3";
+const apiKey = window.OPENWEATHERMAP_API_KEY || '';
 const latitude = 16.06;
 const longitude = 120.40;
 
@@ -131,7 +131,7 @@ async function loadBusinesses() {
 
 async function loadWeather() {
     if (!apiKey) {
-        weatherCondition.textContent = "Add your OpenWeatherMap API key to home.js.";
+        weatherCondition.textContent = "Set the OpenWeatherMap API key in final/scripts/weather-config.js.";
         return;
     }
 
