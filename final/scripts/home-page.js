@@ -2,13 +2,11 @@ import { getLog, getHabitsForDate, isHabitComplete, loadHabits, loadLogs } from 
 import { escapeHTML, formatHabitArea, getMaterialSymbol, toDateKey } from './utils.js';
 import { renderDaySummary } from './render-habits.js';
 import { loadInspirationQuote } from './inspiration.js';
-import { loadWeather } from './weather.js';
 
 const homeDate = document.getElementById('homeDate');
 const homeGreeting = document.getElementById('homeGreeting');
 const quoteText = document.getElementById('quoteText');
 const quoteAuthor = document.getElementById('quoteAuthor');
-const weatherContent = document.getElementById('weatherContent');
 const summaryHost = document.getElementById('todaySummary');
 const habitsHost = document.getElementById('todayHabits');
 
@@ -88,5 +86,4 @@ function renderTodayHabits(date = new Date()) {
 
 renderGreeting();
 renderTodayHabits();
-loadWeather(weatherContent);
 loadInspirationQuote(quoteText, quoteAuthor);
